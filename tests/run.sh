@@ -797,8 +797,8 @@ echo "a superseded notification is withdrawn"
 # ntfy has no message TTL and no scheduled delete: a notification only disappears
 # if something sends a DELETE addressed to its sequence id. Hence the X-Sequence-ID on
 # every message a later one replaces.
-is "a uuid survives intact"   "$(ntfy_id_safe '3f2a-9c1e_ok.v2')"  '3f2a-9c1e_ok.v2'
-is "a slash cannot escape"    "$(ntfy_id_safe 'a/../b')"           'a..b'
+is "dots become dashes"       "$(ntfy_id_safe '3f2a-9c1e_ok.v2')"  '3f2a-9c1e_ok-v2'
+is "a slash cannot escape"    "$(ntfy_id_safe 'a/../b')"           'a--b'
 # The charset alone leaves ".." whole, and DELETE on <topic>/.. addresses the
 # topic root rather than a message. Emptied here; retract() declines an empty id.
 is "a bare traversal empties" "$(ntfy_id_safe '../..')"            ''
